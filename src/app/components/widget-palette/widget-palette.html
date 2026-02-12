@@ -1,0 +1,33 @@
+<aside class="palette">
+  <h2 class="app-logo">Layout Builder</h2>
+  <h3>Widgets</h3>
+
+  <div
+    id="paletteList"
+    class="widget-list"
+    cdkDropList
+    [cdkDropListData]="widgetOptions"
+    [cdkDropListConnectedTo]="['canvasList']"
+    [cdkDropListHasAnchor]="true"
+    [cdkDropListSortingDisabled]="true"
+  >
+    @for (widget of widgetOptions; track widget.type) {
+      <div
+        class="item"
+        cdkDrag
+        [cdkDragData]="{ type: widget.type }"
+        (cdkDragStarted)="onPaletteDragStart(widget.type)"
+        (cdkDragMoved)="onPaletteDragMove(widget.type, $event)"
+        (cdkDragEnded)="onPaletteDragEnd()"
+      >
+        {{ widget.label }}
+
+        <ng-template cdkDragPreview>
+          <div class="preview-shell">
+            <div class="item preview-item">{{ widget.label }}</div>
+          </div>
+        </ng-template>
+      </div>
+    }
+  </div>
+</aside>

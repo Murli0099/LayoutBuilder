@@ -1,0 +1,45 @@
+.canvas {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 100vh;
+  overflow: hidden;
+  background-color: #f8fafc;
+  background-image:
+    linear-gradient(to right, #dbe1e9 1px, transparent 1px),
+    linear-gradient(to bottom, #dbe1e9 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.drop-surface {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.pre-drop-coords {
+  position: fixed;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 10001;
+}
+
+.empty-state {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 8px 12px;
+  border: 1px dashed #94a3b8;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #475569;
+  font-size: 13px;
+  z-index: 2;
+}

@@ -1,0 +1,23 @@
+<main #canvasHost class="canvas">
+  <div
+    id="canvasList"
+    class="drop-surface"
+    cdkDropList
+    [cdkDropListData]="widgets"
+    [cdkDropListConnectedTo]="['paletteList']"
+    [cdkDropListSortingDisabled]="true"
+    (cdkDropListDropped)="onDrop($event)"
+  ></div>
+
+  @for (w of widgets; track w.id) {
+    <app-canvas-widget [widget]="w" (update)="updateWidget($event)"> </app-canvas-widget>
+  }
+  @if (palettePreview.active) {
+    <div class="pre-drop-coords" [style.left.px]="previewLeft" [style.top.px]="previewTop">
+      x: {{ palettePreview.x }}, y: {{ palettePreview.y }}
+    </div>
+  }
+  @if (widgets.length === 0) {
+    <div class="empty-state">Drag widgets from the left panel and drop them here.</div>
+  }
+</main>

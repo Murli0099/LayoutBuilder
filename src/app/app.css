@@ -1,0 +1,16 @@
+.layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+app-widget-palette {
+  display: block;
+  flex: 0 0 auto;
+}
+
+app-design-canvas {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+}

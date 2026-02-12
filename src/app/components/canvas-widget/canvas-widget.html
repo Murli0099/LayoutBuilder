@@ -1,0 +1,36 @@
+<div class="widget"
+     cdkDrag
+     cdkDragBoundary=".canvas"
+     [cdkDragFreeDragPosition]="dragPosition"
+     (click)="onWidgetClick($event)"
+     (cdkDragStarted)="onDragStart($event)"
+     (cdkDragMoved)="onDragMove($event)"
+     (cdkDragEnded)="onDragEnd($event)"
+     [style.width.px]="widget.w"
+     [style.height.px]="widget.h">
+
+  @if (metricsVisible) {
+    <div class="coords">x: {{ liveX }}, y: {{ liveY }} | w: {{ liveW }}, h: {{ liveH }}</div>
+  }
+
+  <div class="content">
+    @switch (widget.type) {
+      @case ('input') {
+        <input type="text" placeholder="Input field" readonly />
+      }
+      @case ('button') {
+        <button type="button">Button</button>
+      }
+      @case ('dropdown') {
+        <select>
+          <option>Option 1</option>
+          <option>Option 2</option>
+          <option>Option 3</option>
+        </select>
+      }
+    }
+  </div>
+
+  <div class="resize" (mousedown)="startResize($event)"></div>
+
+</div>

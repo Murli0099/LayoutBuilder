@@ -1,0 +1,57 @@
+.palette {
+  width: 280px;
+  min-width: 280px;
+  padding: 16px;
+  border-right: 1px solid #d9dde3;
+  background: #f8fafc;
+  box-sizing: border-box;
+}
+
+.palette h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.app-logo {
+  margin: 0 0 14px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #1b59e9;
+}
+
+.widget-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.item {
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0f172a;
+  cursor: grab;
+  user-select: none;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.item:active {
+  cursor: grabbing;
+}
+
+.widget-list .cdk-drag-placeholder,
+.widget-list .cdk-drag-anchor {
+  opacity: 1;
+}
+
+.preview-shell {
+  position: relative;
+}
+
+.preview-item {
+  margin: 0;
+}

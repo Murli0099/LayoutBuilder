@@ -1,59 +1,55 @@
-# LayoutBuilder
+# Layout Builder (Angular Standalone)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.3.
+Lightweight layout builder built with Angular standalone components and Angular CDK drag-drop.
 
-## Development server
+## Tech
 
-To start a local development server, run:
+- Angular `21.1.0` (compatible with Angular 16+ requirement)
+- TypeScript
+- Angular CDK Drag & Drop
+
+## Implemented Requirements
+
+- Sidebar widget palette with draggable templates.
+- Canvas drop zone where dropped widgets are created as persistent objects.
+- Copy behavior from palette to canvas (palette templates stay reusable).
+- Free-form drag for dropped widgets, constrained to canvas bounds.
+- Widget resize handle for width/height updates.
+- Layout state tracked as an array with:
+  - `type`
+  - `x`, `y`
+  - `w`, `h`
+
+## Architecture Decisions
+
+- `App` owns the canonical `widgets: CanvasWidgetModel[]` state.
+- `WidgetPalette` emits first-drag preview coordinates used by the canvas overlay.
+- `DesignCanvas` handles create-on-drop and immutable widget updates.
+- `CanvasWidget` handles in-canvas drag + resize interactions and emits updated widget state.
+- Strong typing via `CanvasWidgetModel` for all widget layout data.
+
+## Run Locally
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Start development server:
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+3. Open:
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```text
+http://localhost:4200/
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+## Build
 
 ```bash
 ng build
 ```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
